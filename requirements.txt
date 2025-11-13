@@ -1,0 +1,57 @@
+# Core Dependencies - Latest Versions
+langchain
+langchain-community
+langchain-openai
+langchain-anthropic
+langchain-huggingface
+langchain-google-genai
+langgraph
+llama-index
+llama-index-embeddings-huggingface
+llama-index-embeddings-openai
+llama-index-llms-openai
+llama-index-llms-huggingface
+
+# Vector Store
+chromadb
+faiss-cpu
+
+# Document Processing
+pypdf
+python-docx
+python-pptx
+markdown
+beautifulsoup4
+lxml
+
+# LLM Providers
+openai
+anthropic
+huggingface-hub
+torch
+transformers
+sentence-transformers
+accelerate
+
+# UI
+streamlit
+streamlit-chat
+
+# Utilities
+python-dotenv
+pydantic
+pydantic-settings
+numpy
+pyarrow==17.0.0
+# tiktoken
+
+# Optional: For experimentation
+jupyter
+notebook
+matplotlib
+pandas
+
+# Testing
+pytest
+pytest-cov
+pytest-asyncio

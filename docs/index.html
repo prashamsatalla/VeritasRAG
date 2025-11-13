@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VeritasRAG - Truth-Verified Retrieval-Augmented Generation with automatic fact-checking">
+    <title>VeritasRAG - Truth-Verified RAG Pipeline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .architecture {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+
+        .architecture h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .flow-diagram {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .comparison-box {
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .comparison-box.traditional {
+            background: #fff3e0;
+            border: 3px dashed #ff9800;
+        }
+
+        .comparison-box.verif {
+            background: #e8f5e9;
+            border: 3px solid #4caf50;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .tech-badge {
+            background: white;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .tagline { font-size: 1.1em; }
+            .main-content { padding: 30px 20px; }
+            .comparison { grid-template-columns: 1fr; }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd54f 0%, #ffeb3b 100%);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🛡️</div>
+            <h1>VeritasRAG</h1>
+            <p class="tagline">Truth-Verified Retrieval-Augmented Generation</p>
+            <p style="opacity: 0.9; font-size: 1.1em;">Where Accuracy Meets Automation</p>
+        </header>
+
+        <div class="main-content">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 30px;">
+                The First RAG System with Automatic Fact-Checking
+            </h2>
+
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 40px; color: #555;">
+                While other RAG systems <em>hope</em> their answers are accurate, 
+                VeritasRAG <strong>ensures</strong> they are before showing them to you.
+            </p>
+
+            <div class="cta-buttons">
+                <a href="https://github.com/prashamsatalla/veritasrag" class="btn btn-primary" target="_blank">
+                    🚀 Get Started on GitHub
+                </a>
+                <a href="https://github.com/prashamsatalla/veritasrag#readme" class="btn btn-secondary" target="_blank">
+                    📚 Read Documentation
+                </a>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-box traditional">
+                    <h3 style="color: #ff9800;">❌ Traditional RAG</h3>
+                    <p style="margin: 20px 0;">
+                        Query → Retrieve → Generate → <strong>Output</strong><br>
+                        <small>(No verification!)</small>
+                    </p>
+                    <p style="color: #d84315; font-weight: bold;">Hope for accuracy 🤞</p>
+                </div>
+
+                <div class="comparison-box verif">
+                    <h3 style="color: #4caf50;">✅ VeritasRAG</h3>
+                    <p style="margin: 20px 0;">
+                        Query → Retrieve → Generate → <strong>Fact-Check</strong> → Output<br>
+                        <small>(Automatic verification & retry!)</small>
+                    </p>
+                    <p style="color: #2e7d32; font-weight: bold;">Ensure accuracy ✓</p>
+                </div>
+            </div>
+
+            <div class="architecture">
+                <h2>🏗️ Three-Agent Architecture</h2>
+                <div class="flow-diagram">
+<pre style="margin: 0; line-height: 1.8;">
+┌─────────────────────────────────────────┐
+│      <strong>1. RELEVANCE AGENT 🎯</strong>         │
+│  • Vector similarity search              │
+│  • LLM-based relevance scoring           │
+│  • Intelligent filtering                 │
+└────────────────┬────────────────────────┘
+                 ▼
+┌─────────────────────────────────────────┐
+│      <strong>2. GENERATOR AGENT ✍️</strong>          │
+│  • Context-aware generation              │
+│  • Source citation                       │
+│  • Structured output                     │
+└────────────────┬────────────────────────┘
+                 ▼
+┌─────────────────────────────────────────┐
+│      <strong>3. FACT-CHECK AGENT ✅</strong>          │
+│  • Multi-dimensional verification        │
+│  • Hallucination detection               │
+│  • Quality scoring (0.0-1.0)             │
+└────────────────┬────────────────────────┘
+                 ▼
+          ┌──────────────┐
+          │ Score >= 0.8? │
+          └──┬────────┬───┘
+             │        │
+          YES│        │NO
+             │        └──────► <strong>Retry Loop</strong> 🔄
+             ▼
+    ┌────────────────┐
+    │ Verified Output │
+    └────────────────┘
+</pre>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Smart Retrieval</h3>
+                    <p>LLM-powered relevance scoring beyond vector similarity</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Self-Correcting</h3>
+                    <p>Automatic retry when quality scores are low</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Multi-Dimensional</h3>
+                    <p>5 quality metrics, not just pass/fail</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Fact-Checked</h3>
+                    <p>Every answer verified before display</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Transparent</h3>
+                    <p>Full source provenance and reasoning</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Production Ready</h3>
+                    <p>Docker, tests, docs from day one</p>
+                </div>
+            </div>
+
+            <h2 style="text-align: center; color: #667eea; margin: 50px 0 30px;">
+                🛠️ Technology Stack
+            </h2>
+
+            <div class="tech-stack">
+                <span class="tech-badge">LangChain</span>
+                <span class="tech-badge">LangGraph</span>
+                <span class="tech-badge">LlamaIndex</span>
+                <span class="tech-badge">OpenAI</span>
+                <span class="tech-badge">Anthropic</span>
+                <span class="tech-badge">HuggingFace</span>
+                <span class="tech-badge">Streamlit</span>
+                <span class="tech-badge">ChromaDB</span>
+                <span class="tech-badge">FAISS</span>
+                <span class="tech-badge">Docker</span>
+            </div>
+
+            <div style="background: #e3f2fd; padding: 30px; border-radius: 15px; margin: 40px 0;">
+                <h2 style="color: #1976d2; text-align: center; margin-bottom: 20px;">
+                    ⚡ Quick Start
+                </h2>
+                <pre style="background: white; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0;"><code>git clone https://github.com/prashamsatalla/veritasrag
+cd veritasrag
+pip install -r requirements.txt
+cp .env.example .env
+# Add your API key to .env
+streamlit run src/ui/streamlit_app.py</code></pre>
+                <p style="text-align: center; margin-top: 20px;">
+                    <strong>That's it!</strong> Open <code>http://localhost:8501</code> and start verifying answers.
+                </p>
+            </div>
+
+            <h2 style="text-align: center; color: #667eea; margin: 50px 0 30px;">
+                🎯 Perfect For
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+                <div style="background: #fff3e0; padding: 20px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 30px; margin-bottom: 10px;">🏥</div>
+                    <strong>Medical Q&A</strong>
+                </div>
+                <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 30px; margin-bottom: 10px;">⚖️</div>
+                    <strong>Legal Documents</strong>
+                </div>
+                <div style="background: #f3e5f5; padding: 20px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 30px; margin-bottom: 10px;">🔬</div>
+                    <strong>Research</strong>
+                </div>
+                <div style="background: #e0f2f1; padding: 20px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 30px; margin-bottom: 10px;">🏢</div>
+                    <strong>Enterprise</strong>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 20px; text-align: center; margin: 50px 0;">
+                <h2 style="color: white; margin-bottom: 20px; font-size: 2em;">
+                    Ready to Build Trustworthy AI?
+                </h2>
+                <p style="font-size: 1.2em; margin-bottom: 30px; opacity: 0.95;">
+                    Join the future of verified AI responses
+                </p>
+                <div class="cta-buttons" style="margin: 0;">
+                    <a href="https://github.com/prashamsatalla/veritasrag" class="btn btn-secondary" style="background: white; color: #667eea;" target="_blank">
+                        ⭐ Star on GitHub
+                    </a>
+                    <a href="https://github.com/prashamsatalla/veritasrag/fork" class="btn btn-secondary" style="background: white; color: #667eea;" target="_blank">
+                        🔱 Fork & Deploy
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p style="font-size: 1.2em; margin-bottom: 10px;">
+                <strong>VeritasRAG</strong> - Truth-Verified RAG Pipeline
+            </p>
+            <p style="opacity: 0.8;">
+                "In Data We Trust, Through Verification We Ensure"
+            </p>
+            <p style="margin-top: 20px; opacity: 0.7;">
+                Made with ❤️ using LangChain, LangGraph, and LlamaIndex
+            </p>
+            <p style="margin-top: 10px;">
+                <a href="https://github.com/prashamsatalla/veritasrag" style="color: white; text-decoration: none; opacity: 0.9;">
+                    📖 Documentation
+                </a> • 
+                <a href="https://github.com/prashamsatalla/veritasrag/issues" style="color: white; text-decoration: none; opacity: 0.9;">
+                    🐛 Report Issues
+                </a> • 
+                <a href="https://github.com/prashamsatalla/veritasrag/blob/main/LICENSE" style="color: white; text-decoration: none; opacity: 0.9;">
+                    📄 MIT License
+                </a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

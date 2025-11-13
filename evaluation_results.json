@@ -1,0 +1,403 @@
+{
+  "aggregated_metrics": {
+    "total_queries": 15,
+    "avg_latency": 83.66922364234924,
+    "avg_iterations": 0.8,
+    "retrieval": {
+      "avg_docs_retrieved": 2.7333333333333334,
+      "avg_relevance_score": 0.5816666666666667
+    },
+    "fact_check": {
+      "avg_overall_score": 0.7666666666666668,
+      "avg_factual_accuracy": 0.8,
+      "avg_hallucination_score": 0.5266666666666667,
+      "pass_rate": 0.8
+    }
+  },
+  "individual_results": [
+    {
+      "query_id": "42",
+      "query": "A high microerythrocyte count raises vulnerability to severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+      "answer": "Individuals homozygous for alpha(+)-thalassaemia have microcytosis and an increased erythrocyte count [Source 1]. This haematological profile, characterized by a lower concentration of haemoglobin per erythrocyte and a larger population of erythrocytes, may be biologically advantageous in combating the significant reduction in erythrocyte count that occurs during acute Plasmodium falciparum infection [Source 2].\n\nSpecifically, children homozygous for alpha(+)-thalassaemia require a greater reduction in erythrocyte count than children of normal genotype for their haemoglobin concentration to fall to 50 g/l, which is the cutoff for severe malarial anaemia (SMA) [Source 2]. Mathematical modelling suggests that children homozygous for alpha(+)-thalassaemia lose less haemoglobin than children of normal genotype for a given reduction in erythrocyte count, due to the reduced mean cell haemoglobin in homozygous alpha(+)-thalassaemia [Source 1].\n\nThe increased erythrocyte count and microcytosis in these individuals are thought to contribute substantially to their protection against SMA [Source 2]. This haematological profile may also reduce the risk of anaemia from other Plasmodium species and other causes of anaemia [Source 2]. Other host polymorphisms that lead to an increased erythrocyte count and microcytosis might offer a similar protective advantage [Source 2].",
+      "latency_seconds": 14.458969116210938,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 6,
+        "avg_relevance_score": 0.6166666666666667,
+        "retrieved_doc_ids": [
+          "18174210",
+          "18174210",
+          "27889071",
+          "40913091",
+          "27889071",
+          "40913091"
+        ],
+        "expected_doc_ids": [
+          "18174210"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 1.0,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 0.0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "query_id": "48",
+      "query": "A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.",
+      "answer": "This document does not contain information about the prevalence of asymptomatic carriers of variant Creutzfeldt-Jakob disease (vCJD) infection in the United Kingdom, nor does it estimate this number at 1,000 individuals. [Source 1]",
+      "latency_seconds": 73.37187123298645,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 1,
+        "avg_relevance_score": 0.8,
+        "retrieved_doc_ids": [
+          "13734012"
+        ],
+        "expected_doc_ids": [
+          "13734012"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 1.0,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 1.0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "query_id": "49",
+      "query": "ADAR1 binds to Dicer to cleave pre-miRNA.",
+      "answer": "ADAR1 forms a complex with Dicer through direct protein-protein interaction [Source 1]. This interaction increases the maximum rate (Vmax) of pre-microRNA (miRNA) cleavage by Dicer and facilitates the loading of miRNA onto RNA-induced silencing complexes [Source 1]. ADAR1 differentiates its functions in RNA editing and RNA interference (RNAi) by forming either ADAR1/ADAR1 homodimers or Dicer/ADAR1 heterodimers, respectively [Source 2]. The absence of ADAR1 globally inhibits miRNA expression in mouse embryos, which can alter the expression of their target genes and potentially lead to an embryonic lethal phenotype [Source 2].",
+      "latency_seconds": 42.759992361068726,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 2,
+        "avg_relevance_score": 0.85,
+        "retrieved_doc_ids": [
+          "5953485",
+          "5953485"
+        ],
+        "expected_doc_ids": [
+          "5953485"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 1.0,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 1.0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "query_id": "50",
+      "query": "AIRE is expressed in some skin tumors.",
+      "answer": "The autoimmune regulator (Aire) protein is inducibly expressed in human and mouse tumor keratinocytes in a manner dependent on keratin 17 (K17) [Source 2, Source 3]. This expression is required for the timely onset of skin tumorigenesis induced by Gli2 in mice [Source 2, Source 3]. The induction of Aire mRNA in keratinocytes relies on a functional interaction between K17 and the heterogeneous nuclear ribonucleoprotein hnRNP K [Source 2, Source 3]. Furthermore, K17 and Aire protein colocalize within the nucleus of tumor-prone keratinocytes [Source 2, Source 3]. Both factors bind to a specific promoter region containing an NF-\u03baB consensus sequence in a subset of K17- and Aire-dependent proinflammatory genes [Source 2, Source 3].\n\nAdditionally, Aire deficiency promotes TRP-1-specific immune rejection of melanoma [Source 1]. Aire controls the expression of tissue-specific self-antigens in thymic epithelial cells (TECs), and the level of these antigens influences the fate of auto-reactive thymocytes [Source 4]. A deficiency in Aire leads to enlarged autoreactive immune repertoires in both humans and mice [Source 4]. In AIRE-deficient mice, there are increased levels of anti-melanoma antibodies and enhanced CD4(+) and MAA-specific CD8(+) T cell responses after melanoma challenge [Source 4]. Specifically, thymic expression of gp100 is controlled by AIRE, resulting in increased gp100-specific CD8(+) T cell frequencies in AIRE-deficient mice [Source 4].",
+      "latency_seconds": 13.88434100151062,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 4,
+        "avg_relevance_score": 0.8,
+        "retrieved_doc_ids": [
+          "25738896",
+          "12580014",
+          "12580014",
+          "18488986"
+        ],
+        "expected_doc_ids": [
+          "12580014"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 1.0,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 1.0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "query_id": "51",
+      "query": "ALDH1 expression is associated with better breast cancer outcomes.",
+      "answer": "An error occurred: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",
+      "latency_seconds": 229.5597004890442,
+      "iterations": 0,
+      "status": "error",
+      "retrieval": {
+        "num_docs_retrieved": 0,
+        "avg_relevance_score": 0.0,
+        "retrieved_doc_ids": [],
+        "expected_doc_ids": [
+          "45638119"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 0.0,
+        "factual_accuracy": 0.0,
+        "hallucination_score": 0.0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "query_id": "53",
+      "query": "ALDH1 expression is associated with poorer prognosis in breast cancer.",
+      "answer": "High aldehyde dehydrogenase 1 (ALDH1) expression in breast carcinomas identifies the tumorigenic cell fraction that can self-renew and generate tumors reflecting the heterogeneity of the original tumor [Source 1]. In a study of 577 breast carcinomas, ALDH1 expression, detected by immunostaining, was correlated with a poor prognosis [Source 1]. ALDH1 is also identified as a marker of normal and malignant human mammary stem cells and a predictor of poor clinical outcome [Source 2].",
+      "latency_seconds": 74.33502507209778,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 2,
+        "avg_relevance_score": 0.95,
+        "retrieved_doc_ids": [
+          "45638119",
+          "45638119"
+        ],
+        "expected_doc_ids": [
+          "45638119"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 1.0,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 1.0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "query_id": "54",
+      "query": "AMP-activated protein kinase (AMPK) activation increases inflammation-related fibrosis in the lungs.",
+      "answer": "The provided context does not contain information on how AMP-activated protein kinase (AMPK) activation contributes to inflammation-associated pulmonary fibrosis. The sources discuss the role of AMPK in fibrosis, specifically noting that lower AMPK activity is associated with fibrotic regions and apoptosis-resistant myofibroblasts in idiopathic pulmonary fibrosis (IPF) [Source 1, Source 2]. It also mentions that AMPK activation can reduce fibrotic activity and promote apoptosis of myofibroblasts [Source 1, Source 2]. Additionally, one source states that AMPK suppresses inflammation and inhibits the JAK-STAT pathway [Source 3]. However, it does not explain how AMPK activation *contributes* to inflammation-associated pulmonary fibrosis.",
+      "latency_seconds": 44.125566482543945,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 3,
+        "avg_relevance_score": 0.7666666666666666,
+        "retrieved_doc_ids": [
+          "49556906",
+          "49556906",
+          "3973445"
+        ],
+        "expected_doc_ids": [
+          "49556906"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 0.9,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 0.9,
+        "verdict": "pass"
+      }
+    },
+    {
+      "query_id": "56",
+      "query": "APOE4 expression in iPSC-derived neurons increases AlphaBeta production and tau phosphorylation causing GABA neuron degeneration.",
+      "answer": "Apolipoprotein E4 (ApoE4) expression in human induced pluripotent stem cell (iPSC)-derived neurons leads to increased tau phosphorylation and degeneration of GABAergic neurons [Source 1]. This degeneration is not related to increased production of amyloid-beta (A\u03b2) peptides [Source 1]. ApoE4 also increases A\u03b2 production in human neurons, but not in mouse neurons [Source 1].\n\nConverting ApoE4 to ApoE3 through gene editing rescued these pathological phenotypes, indicating that ApoE4 has specific toxic effects [Source 2]. Neurons lacking APOE behaved similarly to those expressing ApoE3, and the introduction of ApoE4 expression recreated the pathological phenotypes [Source 2].\n\nApolipoprotein E is found in the senile plaques, vascular amyloid, and neurofibrillary tangles associated with Alzheimer's disease (AD) [Source 3]. In vitro studies show that apolipoprotein E binds to synthetic beta A4 peptide with high avidity [Source 3]. The APOE gene is located on chromosome 19q13.2, and the APOE-epsilon 4 allele is significantly associated with late-onset familial Alzheimer's disease [Source 4].\n\nThe use of iPSCs offers a promising platform for modeling AD, understanding its pathological processes, and screening for anti-AD drugs [Source 5]. iPSCs derived from individuals with Down syndrome (DS) and an extra copy of chromosome 21 have shown increased levels of amyloid precursor protein and impaired neurogenesis, suggesting a link to Alzheimer's disease onset [Source 6].\n\nA small-molecule structure corrector has been shown to ameliorate the detrimental effects of ApoE4 in neurons, suggesting that correcting the pathogenic conformation of ApoE4 is a potential therapeutic strategy for AD related to ApoE4 [Source 2].",
+      "latency_seconds": 15.728363037109375,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 6,
+        "avg_relevance_score": 0.6666666666666666,
+        "retrieved_doc_ids": [
+          "4709641",
+          "4709641",
+          "20937018",
+          "20937018",
+          "13814480",
+          "19970015"
+        ],
+        "expected_doc_ids": [
+          "4709641"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 1.0,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 1.0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "query_id": "57",
+      "query": "APOE4 expression in iPSC-derived neurons increases AlphaBeta production and tau phosphorylation, delaying GABA neuron degeneration.",
+      "answer": "In human neurons derived from induced pluripotent stem cells (iPSCs) that express apolipoprotein E4 (ApoE4), higher levels of tau phosphorylation were observed, independent of increased amyloid-beta (A\u03b2) peptide production. These ApoE4-expressing neurons also exhibited GABAergic neuron degeneration [Source 1]. ApoE4 increased A\u03b2 production in human neurons, but not in mouse neurons [Source 1].\n\nThe specific effects of ApoE4 were highlighted when gene editing to convert ApoE4 to ApoE3 rescued these pathological phenotypes. Neurons lacking APOE behaved similarly to those expressing ApoE3, and the reintroduction of ApoE4 expression recapitulated the pathological phenotypes, indicating a gain of toxic effects from ApoE4 [Source 2].\n\nApolipoprotein E is immunochemically found in the senile plaques, vascular amyloid, and neurofibrillary tangles associated with Alzheimer's disease (AD). In vitro studies show that apolipoprotein E in cerebrospinal fluid binds with high avidity to synthetic beta A4 peptide, the main component of senile plaques [Source 3].\n\nWhile the amyloid cascade hypothesis suggests that A\u03b2 peptide deposition is a key initiating event in AD, evidence indicates that amyloid accumulation may be a later event in sporadic AD-like pathology. Synaptic losses, neuronal cell death, mitochondrial abnormalities, and tau protein hyperphosphorylation occur earlier than A\u03b2 aggregation in some models [Source 4].\n\nThe APOE-epsilon 4 allele is significantly associated with late-onset familial Alzheimer's disease [Source 5]. The gene for apolipoprotein E is located on chromosome 19q13.2, a region previously linked to late-onset familial AD [Source 5].\n\nA small-molecule structure corrector was found to ameliorate the detrimental effects in ApoE4-expressing neurons, suggesting that correcting the pathogenic conformation of ApoE4 is a potential therapeutic strategy for ApoE4-related AD [Source 2].",
+      "latency_seconds": 45.308518171310425,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 6,
+        "avg_relevance_score": 0.7000000000000001,
+        "retrieved_doc_ids": [
+          "4709641",
+          "4709641",
+          "20937018",
+          "15347087",
+          "20937018",
+          "19970015"
+        ],
+        "expected_doc_ids": [
+          "4709641"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 1.0,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 1.0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "query_id": "70",
+      "query": "Activation of PPM1D suppresses p53 function.",
+      "answer": "This document does not contain information on how the activation of PPM1D (WIP1) leads to the suppression of p53 tumor suppressor protein activity. The provided context discusses the role of Wip1 phosphatase in regulating p53-dependent apoptosis of intestinal stem cells and its effect on tumorigenesis in mice [Source 1, Source 2]. It also mentions Wip1's role in modulating stress responses in human mesenchymal stem cells (hMSCs) [Source 3]. However, the specific mechanism by which Wip1 suppresses p53 activity is not detailed.",
+      "latency_seconds": 74.41506004333496,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 3,
+        "avg_relevance_score": 0.5666666666666667,
+        "retrieved_doc_ids": [
+          "5254463",
+          "5254463",
+          "7506409"
+        ],
+        "expected_doc_ids": [
+          "5956380",
+          "4414547"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 1.0,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 0.0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "query_id": "72",
+      "query": "Activator-inhibitor pairs are provided dorsally by Admpchordin.",
+      "answer": "This question cannot be answered from the given source. The provided text discusses the roles of Admp, BMP2/4/7, and Chordin in embryonic self-regulation and dorsal-ventral patterning [Source 1, 2, 3]. It mentions that Admp has BMP-like activity and signals via ALK-2, and that Chordin inhibits its dorsal signaling [Source 1]. Sizzled and Bambi are also mentioned as ventral BMP antagonists that refine the pattern [Source 1]. However, the context does not describe Admp and Chordin as an \"activator-inhibitor pair\" in the way the question implies, nor does it detail the dorsal provision of such a pair by a single gene and its protein product.",
+      "latency_seconds": 14.029276132583618,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 4,
+        "avg_relevance_score": 0.675,
+        "retrieved_doc_ids": [
+          "6076903",
+          "6076903",
+          "1031534",
+          "14296612"
+        ],
+        "expected_doc_ids": [
+          "6076903"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 0.8,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 1.0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "query_id": "75",
+      "query": "Active H. pylori urease has a polymeric structure that compromises two subunits, UreA and UreB.",
+      "answer": "An error occurred: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",
+      "latency_seconds": 251.14477348327637,
+      "iterations": 0,
+      "status": "error",
+      "retrieval": {
+        "num_docs_retrieved": 0,
+        "avg_relevance_score": 0.0,
+        "retrieved_doc_ids": [],
+        "expected_doc_ids": [
+          "4387784"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 0.0,
+        "factual_accuracy": 0.0,
+        "hallucination_score": 0.0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "query_id": "94",
+      "query": "Albendazole is used to treat lymphatic filariasis.",
+      "answer": "This document does not contain information about the use of Albendazole in treating lymphatic filariasis, its mechanism of action, or its effectiveness. It only states that \"This compound inhibits protein synthesis and, perhaps, it can act by preventing the renewal of the cell membrane\" [Source 1].",
+      "latency_seconds": 43.310986280441284,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 1,
+        "avg_relevance_score": 0.5,
+        "retrieved_doc_ids": [
+          "23148978"
+        ],
+        "expected_doc_ids": [
+          "1215116"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 0.8,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 0.0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "query_id": "99",
+      "query": "Alizarin forms hydrogen bonds with residues involved in PGAM1 substrate binding.",
+      "answer": "An error occurred: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",
+      "latency_seconds": 244.45675683021545,
+      "iterations": 0,
+      "status": "error",
+      "retrieval": {
+        "num_docs_retrieved": 0,
+        "avg_relevance_score": 0.0,
+        "retrieved_doc_ids": [],
+        "expected_doc_ids": [
+          "18810195"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 0.0,
+        "factual_accuracy": 0.0,
+        "hallucination_score": 0.0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "query_id": "100",
+      "query": "All hematopoietic stem cells segregate their chromosomes randomly.",
+      "answer": "In hematopoietic stem cells (HSCs), all HSCs segregate their chromosomes randomly [Source 1]. This was determined by sequential administration of 5-chloro-2-deoxyuridine and 5-iodo-2-deoxyuridine, and by observing the division of individual HSCs in culture, which showed no asymmetric segregation of the label [Source 1]. This indicates that HSCs do not retain older DNA strands during division [Source 1].",
+      "latency_seconds": 74.14915490150452,
+      "iterations": 1,
+      "status": "complete",
+      "retrieval": {
+        "num_docs_retrieved": 3,
+        "avg_relevance_score": 0.8333333333333334,
+        "retrieved_doc_ids": [
+          "4381486",
+          "4381486",
+          "25550665"
+        ],
+        "expected_doc_ids": [
+          "4381486"
+        ]
+      },
+      "fact_check": {
+        "overall_score": 1.0,
+        "factual_accuracy": 1.0,
+        "hallucination_score": 0.0,
+        "verdict": "pass"
+      }
+    }
+  ]
+}

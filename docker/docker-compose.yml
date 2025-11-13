@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  veritas-rag:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: veritas-rag
+    ports:
+      - "8501:8501"
+    volumes:
+      # Mount data directories for persistence
+      - ./data:/app/data
+      # Mount source code for development (optional - comment out for production)
+      - ./src:/app/src
+    environment:
+      # API Keys (set these in .env file)
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      
+      # Model Configuration
+      - LLM_MODEL=${LLM_MODEL:-gpt-4-turbo-preview}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-3-small}
+      
+      # RAG Parameters
+      - CHUNK_SIZE=${CHUNK_SIZE:-1000}
+      - CHUNK_OVERLAP=${CHUNK_OVERLAP:-200}
+      - TOP_K_RETRIEVAL=${TOP_K_RETRIEVAL:-5}
+      
+      # Thresholds
+      - RELEVANCE_THRESHOLD=${RELEVANCE_THRESHOLD:-0.7}
+      - FACT_CHECK_THRESHOLD=${FACT_CHECK_THRESHOLD:-0.8}
+      
+      # Vector Store
+      - VECTOR_STORE_TYPE=${VECTOR_STORE_TYPE:-chroma}
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - rag-network
+
+networks:
+  rag-network:
+    driver: bridge
